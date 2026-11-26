@@ -17,6 +17,7 @@
   ];
   
   environment.systemPackages = with pkgs; [
+    openssl
     # Prisma engines (для работы без скачивания бинарников)
     prisma-engines
 
