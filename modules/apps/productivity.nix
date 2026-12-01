@@ -6,7 +6,12 @@
     # mongodb-compass
     postman
     dbeaver-bin
-    obsidian
+    # WORKAROUND APP-OBSIDIAN-ELECTRON: Obsidian 1.15.1 падает с Electron 45.4.1 (origin).
+    # Upstream: https://github.com/NixOS/nixpkgs/issues/594743 и https://github.com/NixOS/nixpkgs/pull/595024
+    # Удалить после проверки штатного пакета на desktop-amd с обновлённым nixpkgs.
+    (lib.warnIf (lib.getVersion obsidian != "1.15.1")
+      "WORKAROUND APP-OBSIDIAN-ELECTRON: версия Obsidian изменилась; проверьте необходимость закрепления Electron 43"
+      (obsidian.override { electron = electron_43; }))
     thunar
     # WORKAROUND APP-LOCALSEND-ZLIB: LocalSend 1.18.0 не находит libz.so.1 при запуске.
     # Upstream issue/PR: неизвестен. Удалить после проверки штатного пакета на целевой машине.
